@@ -1,4 +1,4 @@
-# Maximum Subarray Sum
+# Two Sum
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -51,37 +51,27 @@ There are 5 subarrays of size 2 in this array. They are {2, 7}, {7, 3}, {3, 6}, 
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T21:02:55.907Z  
+**Submitted:** 2026-12-14T21:03:20.766Z  
 
-```java
-import java.util.Scanner;
+```py
+def maxSubarraySum(arr, n):
+    current_sum = 0
+    max_sum = float('-inf')
 
-public class Main {
+    for num in arr:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    return max_sum
 
-        int n = sc.nextInt();
 
-        long currentSum = 0;
-        long maxSum = Long.MIN_VALUE;
+n = int(input())
+arr = list(map(int, input().split()))
 
-        for (int i = 0; i < n; i++) {
-            int num = sc.nextInt();
-
-            currentSum = Math.max(num, currentSum + num);
-
-            maxSum = Math.max(maxSum, currentSum);
-        }
-
-        System.out.println(maxSum);
-
-        sc.close();
-    }
-}
+print(maxSubarraySum(arr, n))
 ```
 
 ---
