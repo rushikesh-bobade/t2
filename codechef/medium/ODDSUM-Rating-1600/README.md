@@ -40,31 +40,39 @@ Output
 
 ## Solution
 
-**Language:** JavaScript  
-**Runtime:** 0.98 s  
+**Language:** Java  
+**Runtime:** 0.45 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:50:34.163Z  
+**Submitted:** 2026-12-14T19:51:12.050Z  
 
-```js
+```java
 
-const fs = require('fs');
+import java.io.*;
 
-const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+class Codechef
+{
+    public static void main(String[] args) throws IOException
+    {
+        BufferedReader br = new BufferedReader(
+            new InputStreamReader(System.in)
+        );
 
-let t = Number(input[0]);
-let idx = 1;
+        int t = Integer.parseInt(br.readLine().trim());
 
-let result = [];
+        StringBuilder sb = new StringBuilder();
 
-while (t--) {
-    let n = BigInt(input[idx++]);
+        while (t-- > 0)
+        {
+            long n = Long.parseLong(br.readLine().trim());
 
-    let ans = (n - 1n) * (n - 2n) + 1n;
+            long ans = (n - 1) * (n - 2) + 1;
 
-    result.push(ans.toString());
+            sb.append(ans).append('\n');
+        }
+
+        System.out.print(sb);
+    }
 }
-
-console.log(result.join('\n'));
 
 ```
 
