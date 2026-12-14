@@ -26,93 +26,90 @@ Explanation: Removing the vertex 0 will increase the number of disconnected com
 
 ## Solution
 
-**Language:** C#  
-**Runtime:** 0.21 s  
+**Language:** JavaScript  
+**Runtime:** 0.14 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T20:07:22.086Z  
+**Submitted:** 2026-12-14T20:08:19.023Z  
 
-```cs
-
+```js
 class Solution {
-    private List<int>[] adj;
-    private int[] disc, low;
-    private bool[] visited, isAP;
-    private int timer;
+    articulationPoints(V, edges) {
+        const adj = Array.from({ length: V }, () => []);
 
-    private void DFS(int u, int parent) {
-        visited[u] = true;
-        disc[u] = low[u] = ++timer;
+        // Build adjacency list
+        for (let [u, v] of edges) {
+            adj[u].push(v);
+            adj[v].push(u);
+        }
 
-        int children = 0;
+        let timer = 0;
 
-        foreach (int v in adj[u]) {
-            if (v == parent)
-                continue;
+        const tin = Array(V).fill(-1);
+        const low = Array(V).fill(-1);
+        const visited = Array(V).fill(false);
+        const isAP = Array(V).fill(false);
 
-            if (visited[v]) {
-                low[u] = Math.Min(low[u], disc[v]);
-            } else {
-                children++;
+        const dfs = (node, parent) => {
+            visited[node] = true;
 
-                DFS(v, u);
+            tin[node] = low[node] = timer++;
 
-                low[u] = Math.Min(low[u], low[v]);
+            let children = 0;
 
-                if (parent != -1 && low[v] >= disc[u]) {
-                    isAP[u] = true;
+            for (let adjNode of adj[node]) {
+
+                if (adjNode === parent) continue;
+
+                if (!visited[adjNode]) {
+                    children++;
+
+                    dfs(adjNode, node);
+
+                    low[node] = Math.min(
+                        low[node],
+                        low[adjNode]
+                    );
+
+                    // Articulation point condition
+                    if (
+                        parent !== -1 &&
+                        low[adjNode] >= tin[node]
+                    ) {
+                        isAP[node] = true;
+                    }
+
+                } else {
+                    low[node] = Math.min(
+                        low[node],
+                        tin[adjNode]
+                    );
                 }
             }
-        }
 
-        if (parent == -1 && children > 1) {
-            isAP[u] = true;
-        }
-    }
+            // Root node condition
+            if (parent === -1 && children > 1) {
+                isAP[node] = true;
+            }
+        };
 
-    public List<int> articulationPoints(int V, List<List<int>> edges) {
-        adj = new List<int>[V];
-
-        for (int i = 0; i < V; i++) {
-            adj[i] = new List<int>();
-        }
-
-        foreach (List<int> edge in edges) {
-            int u = edge[0];
-            int v = edge[1];
-
-            adj[u].Add(v);
-            adj[v].Add(u);
-        }
-
-        disc = new int[V];
-        low = new int[V];
-        visited = new bool[V];
-        isAP = new bool[V];
-
-        timer = 0;
-
-        for (int i = 0; i < V; i++) {
+        // Handle disconnected graphs
+        for (let i = 0; i < V; i++) {
             if (!visited[i]) {
-                DFS(i, -1);
+                dfs(i, -1);
             }
         }
 
-        List<int> result = new List<int>();
+        const ans = [];
 
-        for (int i = 0; i < V; i++) {
+        for (let i = 0; i < V; i++) {
             if (isAP[i]) {
-                result.Add(i);
+                ans.push(i);
             }
         }
 
-        if (result.Count == 0) {
-            result.Add(-1);
-        }
-
-        return result;
+        return ans.length ? ans : [-1];
     }
 }
-
 ```
 
 ---
