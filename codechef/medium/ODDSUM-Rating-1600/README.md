@@ -1,0 +1,73 @@
+# ODDSUM - Rating 1600
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
+
+## Problem
+
+### Odd Sum
+
+Given an integer $N$, consider all arrays $A$ of size $N$ such that:
+
+- All the elements are non-negative and distinct.
+- All prefix sums are odd. Formally, for all $i$ such that $1 \le i \le N$, $\sum_{j=1}^i A_j$ is odd.
+
+Among all possible arrays $A$, output the smallest possible sum of the elements of the array.
+
+ **Note** : Since the Input/Output may be large, it is preferred to use fast I/O.
+
+### Input Format
+- The first line contains $T$ - the number of test cases. Then the test cases follow.
+- The first line of each test case contains $N$ - the size of the array.
+### Output Format
+
+For each test case, output on one line the smallest sum among all arrays satisfying the constraints.
+
+### Constraints
+- $1 \leq T \leq 10^6$
+- $1 \leq N \leq 10^9$
+### Sample 1:
+Input
+Output
+```
+1
+3
+```
+```
+3
+```
+### Explanation:
+- **Test case $1$** : A possible array is $[1, 2, 0]$. $[1, 0, 0]$ is not valid because $0$ occurs twice in it; $[0, 1, 2]$ is not valid because the prefix sum until the first index is $0$, which is even. Another possible array is $[5, 2, 4]$. $[1, 2, 0]$ yields the sum $3$, and we can prove that there are no valid arrays that have sum less than $3$.
+
+## Solution
+
+**Language:** JavaScript  
+**Runtime:** 0.98 s  
+**Memory:** N/A  
+**Submitted:** 2026-12-14T19:50:34.163Z  
+
+```js
+
+const fs = require('fs');
+
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
+
+let t = Number(input[0]);
+let idx = 1;
+
+let result = [];
+
+while (t--) {
+    let n = BigInt(input[idx++]);
+
+    let ans = (n - 1n) * (n - 2n) + 1n;
+
+    result.push(ans.toString());
+}
+
+console.log(result.join('\n'));
+
+```
+
+---
+
+[View on CodeChef](https://www.codechef.com/problems/ODDSUM)
