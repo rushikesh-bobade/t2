@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-C++
+Python3
  **Example 1:** 
 
 ```
@@ -41,30 +41,20 @@ Output: "y"
 
 ## Solution
 
-**Language:** C++  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 9.3 MB (beats 35.74%)  
-**Submitted:** 2026-12-14T19:35:22.059Z  
+**Memory:** 19.2 MB (beats 58.38%)  
+**Submitted:** 2026-12-14T19:37:28.811Z  
 
-```cpp
+```py
+class Solution:
+    def findTheDifference(self, s: str, t: str) -> str:
+        ans = 0
 
-class Solution {
-public:
-    char findTheDifference(string s, string t) {
-        char ans = 0;
+        for ch in s + t:
+            ans ^= ord(ch)
 
-        for (char ch : s) {
-            ans ^= ch;
-        }
-
-        for (char ch : t) {
-            ans ^= ch;
-        }
-
-        return ans;
-    }
-};
-
+        return chr(ans)
 ```
 
 ---
