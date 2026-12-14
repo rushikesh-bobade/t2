@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-JavaScript
+Java
  **Example 1:** 
 
 ```
@@ -41,31 +41,31 @@ Output: "y"
 
 ## Solution
 
-**Language:** JavaScript  
-**Runtime:** 3 ms (beats 74.36%)  
-**Memory:** 57.1 MB (beats 39.26%)  
-**Submitted:** 2026-12-14T19:37:49.013Z  
+**Language:** Java  
+**Runtime:** 1 ms (beats 99.76%)  
+**Memory:** 42.8 MB (beats 32.67%)  
+**Submitted:** 2026-12-14T19:38:13.138Z  
 
-```js
-/**
- * @param {string} s
- * @param {string} t
- * @return {character}
- */
+```java
 
-var findTheDifference = function(s, t) {
-    let result = 0;
+class Solution {
+    public char findTheDifference(String s, String t) {
 
-    for (let ch of s) {
-        result ^= ch.charCodeAt(0);
+        char result = 0;
+
+        // XOR all characters of s
+        for (char ch : s.toCharArray()) {
+            result ^= ch;
+        }
+
+        // XOR all characters of t
+        for (char ch : t.toCharArray()) {
+            result ^= ch;
+        }
+
+        return result;
     }
-
-    for (let ch of t) {
-        result ^= ch.charCodeAt(0);
-    }
-
-    return String.fromCharCode(result);
-};
+}
 
 ```
 
