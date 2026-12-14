@@ -25,76 +25,27 @@ Explanation: s cannot be formed using dictionary[] words.
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0.15 s  
+**Language:** Python  
+**Runtime:** 1.64 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T20:04:39.839Z  
+**Submitted:** 2026-12-14T20:05:33.060Z  
 
-```java
+```py
+class Solution:
+    def wordBreak(self, s, dictionary):
+        wordSet = set(dictionary)
+        n = len(s)
 
-import java.util.*;
+        dp = [False] * (n + 1)
+        dp[0] = True
 
-class Solution {
+        for i in range(1, n + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in wordSet:
+                    dp[i] = True
+                    break
 
-    static class TrieNode {
-        TrieNode[] children = new TrieNode[26];
-        boolean isEnd;
-    }
-
-    public boolean wordBreak(String s, String[] dictionary) {
-
-        TrieNode root = new TrieNode();
-
-        // Build Trie
-        for (String word : dictionary) {
-            TrieNode node = root;
-
-            for (char ch : word.toCharArray()) {
-                int idx = ch - 'a';
-
-                if (node.children[idx] == null) {
-                    node.children[idx] = new TrieNode();
-                }
-
-                node = node.children[idx];
-            }
-
-            node.isEnd = true;
-        }
-
-        int n = s.length();
-        boolean[] dp = new boolean[n + 1];
-
-        dp[0] = true;
-
-        // DP + Trie traversal
-        for (int i = 0; i < n; i++) {
-
-            if (!dp[i]) continue;
-
-            TrieNode node = root;
-
-            for (int j = i; j < n; j++) {
-                int idx = s.charAt(j) - 'a';
-
-                if (node.children[idx] == null) {
-                    break;
-                }
-
-                node = node.children[idx];
-
-                if (node.isEnd) {
-                    dp[j + 1] = true;
-                }
-            }
-
-            if (dp[n]) return true;
-        }
-
-        return dp[n];
-    }
-}
-
+        return dp[n]
 ```
 
 ---
