@@ -53,62 +53,85 @@ For each test case, print the maximum sum on a separate line.
 
 ## Solution
 
-**Language:** Python  
+**Language:** C#  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:45:34.645Z  
+**Submitted:** 2026-12-14T19:47:04.144Z  
 
-```py
-#!/bin/python3
+```cs
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Collections;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using System.Text.RegularExpressions;
+using System.Text;
+using System;
 
-import math
-import os
-import random
-import re
-import sys
+class Result
+{
 
-#
-# Complete the 'cost' function below.
-#
-# The function is expected to return an INTEGER.
-# The function accepts INTEGER_ARRAY B as parameter.
-#
+    /*
+     * Complete the 'cost' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts INTEGER_ARRAY B as parameter.
+     */
 
-def cost(B):
-    low = 0
-    high = 0
+ public static int cost(List<int> B)
+    {
+        int low = 0;
+        int high = 0;
 
-    for i in range(1, len(B)):
-        prev_low = low
-        prev_high = high
+        for (int i = 1; i < B.Count; i++)
+        {
+            int prevLow = low;
+            int prevHigh = high;
 
-        low = max(
-            prev_low,
-            prev_high + abs(B[i-1] - 1)
-        )
+            low = Math.Max(
+                prevLow,
+                prevHigh + Math.Abs(B[i - 1] - 1)
+            );
 
-        high = max(
-            prev_low + abs(B[i] - 1),
-            prev_high + abs(B[i] - B[i-1])
-        )
+            high = Math.Max(
+                prevLow + Math.Abs(B[i] - 1),
+                prevHigh + Math.Abs(B[i] - B[i - 1])
+            );
+        }
 
-    return max(low, high)
+        return Math.Max(low, high);
+    }
 
-if __name__ == '__main__':
-    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+}
 
-    t = int(input().strip())
+class Solution
+{
+    public static void Main(string[] args)
+    {
+        TextWriter textWriter = new StreamWriter(@System.Environment.GetEnvironmentVariable("OUTPUT_PATH"), true);
 
-    for t_itr in range(t):
-        n = int(input().strip())
+        int t = Convert.ToInt32(Console.ReadLine().Trim());
 
-        B = list(map(int, input().rstrip().split()))
+        for (int tItr = 0; tItr < t; tItr++)
+        {
+            int n = Convert.ToInt32(Console.ReadLine().Trim());
 
-        result = cost(B)
+            List<int> B = Console.ReadLine().TrimEnd().Split(' ').ToList().Select(BTemp => Convert.ToInt32(BTemp)).ToList();
 
-        fptr.write(str(result) + '\n')
+            int result = Result.cost(B);
 
-    fptr.close()
+            textWriter.WriteLine(result);
+        }
+
+        textWriter.Flush();
+        textWriter.Close();
+    }
+}
 
 ```
 
