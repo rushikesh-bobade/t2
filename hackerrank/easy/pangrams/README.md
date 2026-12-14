@@ -39,30 +39,15 @@ Each character of $s$, $s[i] \in \{a-z, A-Z, \textit{space}\}$
 
 ## Solution
 
-**Language:** Kotlin  
+**Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:42:48.279Z  
+**Submitted:** 2026-12-14T19:43:09.457Z  
 
-```kt
-import java.io.*
-import java.math.*
-import java.security.*
-import java.text.*
-import java.util.*
-import java.util.concurrent.*
-import java.util.function.*
-import java.util.regex.*
-import java.util.stream.*
-import kotlin.collections.*
-import kotlin.comparisons.*
-import kotlin.io.*
-import kotlin.jvm.*
-import kotlin.jvm.functions.*
-import kotlin.jvm.internal.*
-import kotlin.ranges.*
-import kotlin.sequences.*
-import kotlin.text.*
+```cpp
+#include <bits/stdc++.h>
+
+using namespace std;
 
 /*
  * Complete the 'pangrams' function below.
@@ -71,22 +56,41 @@ import kotlin.text.*
  * The function accepts STRING s as parameter.
  */
 
-fun pangrams(s: String): String {
-    val letters = s.lowercase().filter { it in 'a'..'z' }.toSet()
 
-    return if (letters.size == 26) {
-        "pangram"
-    } else {
-        "not pangram"
+string pangrams(string s) {
+
+    bool visited[26] = {false};
+
+    for (char ch : s) {
+        if (isalpha(ch)) {
+            ch = tolower(ch);
+            visited[ch - 'a'] = true;
+        }
     }
+
+    for (int i = 0; i < 26; i++) {
+        if (!visited[i]) {
+            return "not pangram";
+        }
+    }
+
+    return "pangram";
 }
 
-fun main(args: Array<String>) {
-    val s = readLine()!!
+int main()
+{
+    ofstream fout(getenv("OUTPUT_PATH"));
 
-    val result = pangrams(s)
+    string s;
+    getline(cin, s);
 
-    println(result)
+    string result = pangrams(s);
+
+    fout << result << "\n";
+
+    fout.close();
+
+    return 0;
 }
 
 ```
