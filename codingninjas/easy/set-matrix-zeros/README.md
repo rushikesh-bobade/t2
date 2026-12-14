@@ -92,83 +92,65 @@ Only the cell (2,2) has zero. So all the elements of the second row and second c
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** N/A  
-**Memory:** N/A  
-**Submitted:** 2026-12-14T20:56:56.108Z  
+**Language:** Python  
+**Runtime:** 0.063 ms  
+**Memory:** 23196 MB  
+**Submitted:** 2026-12-14T20:57:39.629Z  
 
-```java
-import java.io.*;
-import java.util.*;
+```py
+from math import *
+from collections import *
+from sys import *
+from typing import List
 
-public class Solution {
-    public static void setZeros(int[][] matrix) {
+def setZeros(matrix: List[List[int]]) -> None:
 
-        int n = matrix.length;
-        int m = matrix[0].length;
+    n = len(matrix)
+    m = len(matrix[0])
 
-        boolean firstRowZero = false;
-        boolean firstColZero = false;
+    first_row_zero = False
+    first_col_zero = False
 
-        // Check if first row contains zero
-        for (int j = 0; j < m; j++) {
-            if (matrix[0][j] == 0) {
-                firstRowZero = true;
-                break;
-            }
-        }
+    # Check first row
+    for j in range(m):
+        if matrix[0][j] == 0:
+            first_row_zero = True
+            break
 
-        // Check if first column contains zero
-        for (int i = 0; i < n; i++) {
-            if (matrix[i][0] == 0) {
-                firstColZero = true;
-                break;
-            }
-        }
+    # Check first column
+    for i in range(n):
+        if matrix[i][0] == 0:
+            first_col_zero = True
+            break
 
-        // Mark rows and columns using first row and column
-        for (int i = 1; i < n; i++) {
-            for (int j = 1; j < m; j++) {
-                if (matrix[i][j] == 0) {
-                    matrix[i][0] = 0;
-                    matrix[0][j] = 0;
-                }
-            }
-        }
+    # Mark rows and columns
+    for i in range(1, n):
+        for j in range(1, m):
+            if matrix[i][j] == 0:
+                matrix[i][0] = 0
+                matrix[0][j] = 0
 
-        // Set marked rows to zero
-        for (int i = 1; i < n; i++) {
-            if (matrix[i][0] == 0) {
-                for (int j = 1; j < m; j++) {
-                    matrix[i][j] = 0;
-                }
-            }
-        }
+    # Set marked rows to zero
+    for i in range(1, n):
+        if matrix[i][0] == 0:
+            for j in range(1, m):
+                matrix[i][j] = 0
 
-        // Set marked columns to zero
-        for (int j = 1; j < m; j++) {
-            if (matrix[0][j] == 0) {
-                for (int i = 1; i < n; i++) {
-                    matrix[i][j] = 0;
-                }
-            }
-        }
+    # Set marked columns to zero
+    for j in range(1, m):
+        if matrix[0][j] == 0:
+            for i in range(1, n):
+                matrix[i][j] = 0
 
-        // Handle first row
-        if (firstRowZero) {
-            for (int j = 0; j < m; j++) {
-                matrix[0][j] = 0;
-            }
-        }
+    # Handle first row
+    if first_row_zero:
+        for j in range(m):
+            matrix[0][j] = 0
 
-        // Handle first column
-        if (firstColZero) {
-            for (int i = 0; i < n; i++) {
-                matrix[i][0] = 0;
-            }
-        }
-    }
-}
+    # Handle first column
+    if first_col_zero:
+        for i in range(n):
+            matrix[i][0] = 0
 ```
 
 ---
