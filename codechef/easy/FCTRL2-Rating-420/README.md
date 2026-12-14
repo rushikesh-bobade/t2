@@ -37,32 +37,40 @@ Output
 
 ## Solution
 
-**Language:** JavaScript  
-**Runtime:** 0.13 s  
+**Language:** Java  
+**Runtime:** 0.12 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:52:03.268Z  
+**Submitted:** 2026-12-14T19:53:34.774Z  
 
-```js
+```java
 
-const fs = require('fs');
+import java.util.*;
+import java.math.*;
+import java.io.*;
 
-const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/).map(Number);
+class Codechef
+{
+    public static void main (String[] args) throws java.lang.Exception
+    {
+        Scanner sc = new Scanner(System.in);
 
-const t = input[0];
-const results = [];
+        int t = sc.nextInt();
 
-for (let i = 1; i <= t; i++) {
-    const n = input[i];
-    let factorial = 1n;
+        while (t-- > 0) {
+            int n = sc.nextInt();
 
-    for (let j = 2; j <= n; j++) {
-        factorial *= BigInt(j);
+            BigInteger fact = BigInteger.ONE;
+
+            for (int i = 1; i <= n; i++) {
+                fact = fact.multiply(BigInteger.valueOf(i));
+            }
+
+            System.out.println(fact);
+        }
+
+        sc.close();
     }
-
-    results.push(factorial.toString());
 }
-
-console.log(results.join('\n'));
 
 ```
 
