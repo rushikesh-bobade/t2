@@ -55,70 +55,42 @@ Output
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0.01 s  
+**Language:** Python  
+**Runtime:** 0.24 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:59:41.079Z  
+**Submitted:** 2026-12-14T20:01:44.101Z  
 
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
+```py
+# cook your dish here
 
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
+t = int(input())
 
-    int T;
-    cin >> T;
+for _ in range(t):
+    n = int(input())
 
-    while (T--) {
-        int N;
-        cin >> N;
+    diff = [0] * (n + 2)
+    L = [0] * (n + 1)
+    R = [0] * (n + 1)
 
-        vector<int> L(N + 1), R(N + 1);
-        vector<int> diff(N + 2, 0);
+    for i in range(1, n + 1):
+        L[i], R[i] = map(int, input().split())
 
-        // Read ranges and build difference array
-        for (int i = 1; i <= N; i++) {
-            cin >> L[i] >> R[i];
+        diff[L[i]] += 1
+        diff[R[i] + 1] -= 1
 
-            diff[L[i]]++;
-            diff[R[i] + 1]--;
-        }
+    count = 0
+    ans = []
 
-        // Calculate number of ranges covering each person
-        vector<int> cnt(N + 1);
+    for i in range(1, n + 1):
+        count += diff[i]
 
-        int current = 0;
+        if count == n - 1 and not (L[i] <= i <= R[i]):
+            ans.append(i)
 
-        for (int i = 1; i <= N; i++) {
-            current += diff[i];
-            cnt[i] = current;
-        }
+    print(len(ans))
 
-        // Find possible thieves
-        vector<int> ans;
-
-        for (int i = 1; i <= N; i++) {
-
-            // All other N-1 people must include i
-            // Person i must not include themselves
-            if (cnt[i] == N - 1 &&
-                !(L[i] <= i && i <= R[i])) {
-
-                ans.push_back(i);
-            }
-        }
-
-        cout << ans.size() << '\n';
-
-        for (int x : ans) {
-            cout << x << '\n';
-        }
-    }
-
-    return 0;
-}
+    for x in ans:
+        print(x)
 ```
 
 ---
