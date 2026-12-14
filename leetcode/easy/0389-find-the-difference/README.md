@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-Python3
+JavaScript
  **Example 1:** 
 
 ```
@@ -41,20 +41,32 @@ Output: "y"
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19.2 MB (beats 58.38%)  
-**Submitted:** 2026-12-14T19:37:28.811Z  
+**Language:** JavaScript  
+**Runtime:** 3 ms (beats 74.36%)  
+**Memory:** 57.1 MB (beats 39.26%)  
+**Submitted:** 2026-12-14T19:37:49.013Z  
 
-```py
-class Solution:
-    def findTheDifference(self, s: str, t: str) -> str:
-        ans = 0
+```js
+/**
+ * @param {string} s
+ * @param {string} t
+ * @return {character}
+ */
 
-        for ch in s + t:
-            ans ^= ord(ch)
+var findTheDifference = function(s, t) {
+    let result = 0;
 
-        return chr(ans)
+    for (let ch of s) {
+        result ^= ch.charCodeAt(0);
+    }
+
+    for (let ch of t) {
+        result ^= ch.charCodeAt(0);
+    }
+
+    return String.fromCharCode(result);
+};
+
 ```
 
 ---
