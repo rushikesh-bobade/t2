@@ -39,58 +39,63 @@ Each character of $s$, $s[i] \in \{a-z, A-Z, \textit{space}\}$
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T19:43:09.457Z  
+**Submitted:** 2026-12-14T19:43:48.031Z  
 
-```cpp
-#include <bits/stdc++.h>
+```java
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
 
-using namespace std;
 
-/*
- * Complete the 'pangrams' function below.
- *
- * The function is expected to return a STRING.
- * The function accepts STRING s as parameter.
- */
+class Result {
 
+    public static String pangrams(String s) {
 
-string pangrams(string s) {
+        boolean[] visited = new boolean[26];
 
-    bool visited[26] = {false};
+        for (char ch : s.toLowerCase().toCharArray()) {
 
-    for (char ch : s) {
-        if (isalpha(ch)) {
-            ch = tolower(ch);
-            visited[ch - 'a'] = true;
+            if (ch >= 'a' && ch <= 'z') {
+                visited[ch - 'a'] = true;
+            }
         }
-    }
 
-    for (int i = 0; i < 26; i++) {
-        if (!visited[i]) {
-            return "not pangram";
+        for (boolean found : visited) {
+            if (!found) {
+                return "not pangram";
+            }
         }
-    }
 
-    return "pangram";
+        return "pangram";
+    }
 }
 
-int main()
-{
-    ofstream fout(getenv("OUTPUT_PATH"));
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
 
-    string s;
-    getline(cin, s);
+        String s = bufferedReader.readLine();
 
-    string result = pangrams(s);
+        String result = Result.pangrams(s);
 
-    fout << result << "\n";
+        bufferedWriter.write(result);
+        bufferedWriter.newLine();
 
-    fout.close();
-
-    return 0;
+        bufferedReader.close();
+        bufferedWriter.close();
+    }
 }
 
 ```
